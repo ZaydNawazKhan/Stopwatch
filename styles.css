@@ -1,0 +1,27 @@
+body{
+    font-family: 'Times New Roman', Times, serif;
+}
+
+body ::selection {
+    background-color: #ffffff;
+}
+
+#stopwatch{
+    font-size: 100px;
+}
+
+#start-btn{
+    border: none;
+    width: 120px;
+    height: 40px;
+    margin-inline: 20px;
+    background-color: rgba(40, 38, 38, 0.67);
+}
+
+#reset-btn{
+    border: none;
+    width: 120px;
+    height: 40px;
+    margin-inline: 20px;
+    background-color: rgba(71, 68, 68, 0.67);
+}
