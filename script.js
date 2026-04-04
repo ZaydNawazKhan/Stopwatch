@@ -18,6 +18,23 @@ MINUTES_DISPALY.innerText = String(minutes).padStart(2, '0')
 SECONDS_DIPLAY.innerText = String(seconds).padStart(2, '0')
 
 
+function setInitialTime() {
+
+    const localStr = JSON.parse(localStorage.getItem("time"))
+    if (!localStr) return
+
+     hours = localStr.hours
+     minutes = localStr.minutes
+     seconds = localStr.seconds
+     
+
+    HOURS_DIPLAY.innerText = String(hours).padStart(2, '0')
+    MINUTES_DISPALY.innerText = String(minutes).padStart(2, '0')
+    SECONDS_DIPLAY.innerText = String(seconds).padStart(2, '0')
+
+}
+
+setInitialTime()
 
 
 
@@ -34,21 +51,16 @@ function updateStopWatch() {
     if (hours == 24) {
         return reset()
     }
-
     HOURS_DIPLAY.innerText = String(hours).padStart(2, '0')
     MINUTES_DISPALY.innerText = String(minutes).padStart(2, '0')
     SECONDS_DIPLAY.innerText = String(seconds).padStart(2, '0')
-
-
+     localStorage.setItem('time', JSON.stringify({ hours, minutes, seconds }))
 }
-
-
-
 function start() {
     START_BTN.innerText = 'stop'
     START_BTN.removeEventListener('click', start)
     START_BTN.addEventListener('click', stop)
-    timer = setInterval(updateStopWatch,1000)
+    timer = setInterval(updateStopWatch, 1000)
 }
 
 function stop() {
@@ -56,7 +68,9 @@ function stop() {
     START_BTN.removeEventListener('click', stop)
     START_BTN.addEventListener('click', start)
     clearInterval(timer)
+    localStorage.setItem('time', JSON.stringify({ hours, minutes, seconds }))
 }
+
 
 function reset() {
     START_BTN.innerText = 'start'
@@ -64,9 +78,11 @@ function reset() {
     START_BTN.addEventListener('click', start)
     clearInterval(timer)
 
-    let hours = 0
-    let minutes = 0
-    let seconds = 0
+    hours = 0
+    minutes = 0
+    seconds = 0
+
+    localStorage.setItem('time', JSON.stringify({ hours, minutes, seconds }))
 
     HOURS_DIPLAY.innerText = String(hours).padStart(2, '0')
     MINUTES_DISPALY.innerText = String(minutes).padStart(2, '0')
